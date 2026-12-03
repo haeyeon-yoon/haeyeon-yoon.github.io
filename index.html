@@ -37,9 +37,8 @@ main { flex: 1; display: flex; justify-content: center; padding: 40px 24px 90px;
 .view { display: none; width: 100%; }
 .view.on { display: block; }
 
-/* ---------- home (profile mode) ---------- */
+/* ---------- home ---------- */
 #home.on { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 190px); }
-/* Michaillat-style profile: one left-aligned column, divider lines between blocks */
 /* grid: photo in column 1 spans exactly from the first divider line to the second */
 .profile { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; row-gap: 10px;
   align-items: start; max-width: 900px; width: 100%; line-height: 1.5; font-size: 17px; }
@@ -65,7 +64,7 @@ main { flex: 1; display: flex; justify-content: center; padding: 40px 24px 90px;
   border-radius: 8px; margin: 6px 12px 6px 0; padding: 8px 18px; transition: all .15s ease-in-out; }
 .button:hover { background: #9F665E; }
 
-/* ---------- inner pages (PaperMod post style) ---------- */
+/* ---------- inner pages ---------- */
 .page { max-width: 760px; margin: 0 auto; }
 .back { font-size: 18px; color: var(--secondary); display: inline-block; margin-bottom: 18px; }
 .back:hover { color: var(--accent); }
@@ -84,10 +83,7 @@ td:first-child { color: var(--secondary); white-space: nowrap; width: 110px; }
 
 footer { text-align: center; font-size: 13px; color: var(--secondary); padding: 20px; }
 
-
-
-/* ---------- icon + button style options (preview only) ---------- */
-/* layout A: icons left, buttons right, one shared row */
+/* home: icons left, buttons right, one shared row (style A6) */
 body[data-ui^="a"] hr.r3 { display: none; }
 body[data-ui^="a"] .profile .social { grid-row: 5; justify-self: start; align-self: center; }
 body[data-ui^="a"] .profile .buttons { grid-row: 5; justify-self: end; align-self: center; }
@@ -95,24 +91,6 @@ body[data-ui^="a"] .social a { color: var(--secondary); }
 body[data-ui^="a"] .social a:hover { color: #A86F6A; }
 body[data-ui^="a"] .social svg { width: 21px; height: 21px; }
 body[data-ui^="a"] .button { background: transparent; padding: 5px 16px; font-size: 15px; margin: 4px 0 4px 10px; }
-/* A1 thin rosy outline */
-body[data-ui="a1"] .button { color: #9F665E; border: 1px solid #D3B2AB; }
-body[data-ui="a1"] .button:hover { background: #BA7F76; border-color: #BA7F76; color: #fff; }
-/* A2 thicker rosy outline */
-body[data-ui="a2"] .button { color: #8F5A53; border: 2px solid #BA7F76; font-weight: 600; }
-body[data-ui="a2"] .button:hover { background: #BA7F76; color: #fff; }
-/* A3 espresso outline */
-body[data-ui="a3"] .button { color: #3B2F2C; border: 1.5px solid #3B2F2C; }
-body[data-ui="a3"] .button:hover { background: #3B2F2C; color: #F6F0E8; }
-body[data-ui="a3"] .social a { color: #3B2F2C; }
-/* A4 mocha outline */
-body[data-ui="a4"] .button { color: #6F5546; border: 1.5px solid #8B6F5E; }
-body[data-ui="a4"] .button:hover { background: #8B6F5E; color: #fff; }
-body[data-ui="a4"] .social a { color: #8B6F5E; }
-/* A5 cream card with soft shadow */
-body[data-ui="a5"] .button { background: #FFFDFA; color: #3B2F2C; border: 1px solid #E6DACE; box-shadow: 0 1px 3px rgba(59,47,44,.08); }
-body[data-ui="a5"] .button:hover { border-color: #BA7F76; color: #9F665E; box-shadow: 0 3px 10px rgba(59,47,44,.10); }
-/* A6 rosy pill */
 body[data-ui="a6"] .button { color: #9F665E; border: 1.5px solid #BA7F76; border-radius: 8px; padding: 5px 16px; }
 body[data-ui="a6"] .button:hover { background: #BA7F76; color: #fff; }
 body[data-ui="a6"] .social a { color: #A86F6A; }
@@ -125,7 +103,7 @@ body[data-ui="a6"] .social a { color: #A86F6A; }
 .social a:hover { transform: translateY(-2px); }
 .button { transition: all .15s ease-in-out; }
 .button:hover { transform: translateY(-2px); }
-/* abstracts */
+/* summaries */
 .paper details { margin-top: 4px; }
 .paper summary { cursor: pointer; display: inline-block; font-size: 14px; color: #9F665E; border: 1px solid #D3B2AB;
   border-radius: 6px; padding: 1px 10px; list-style: none; transition: all .15s; }
@@ -143,24 +121,7 @@ body[data-ui="a6"] .social a { color: #A86F6A; }
 .lvl { color: var(--secondary); font-size: 15px; }
 /* CV page */
 .cvhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.cvhead .pdf { font-size: 15px; color: #9F665E; border: 1.5px solid #BA7F76; border-radius: 8px; padding: 4px 14px; transition: all .15s; }
-.cvhead .pdf:hover { background: #BA7F76; color: #fff; transform: translateY(-2px); }
-.cvpage h3 { font-family: var(--body); font-size: 17px; font-weight: 600; color: var(--primary); margin: 18px 0 8px; }
-.cvpage p { margin: 0 0 8px; }
-.rows { display: grid; grid-template-columns: 110px 1fr; column-gap: 16px; row-gap: 8px; }
-.rows .d { color: var(--secondary); }
-.cvlist { margin: 0; padding-left: 20px; }
-.cvlist li { margin-bottom: 8px; }
-.cvlist li::marker { color: #BA7F76; }
-@media (max-width: 600px) { .rows { grid-template-columns: 1fr; row-gap: 2px; } .rows .d { margin-top: 8px; } }
-.cvcontact { margin: 14px 0 0; line-height: 1.6; }
-.cvcontact strong { font-weight: 600; color: var(--primary); }
-.cvcontact a { color: #9F665E; }
-.cvcontact a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cvpage { max-width: 900px; }
-.pdfwrap { margin-top: 18px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--entry);
-  box-shadow: 0 4px 18px rgba(59,47,44,.06); }
-.pdfwrap iframe { display: block; width: 100%; height: 85vh; min-height: 560px; border: 0; }
 .pdfnote { font-size: 14px; color: var(--secondary); margin-top: 10px; }
 .pdfnote a { color: #9F665E; text-decoration: underline; text-underline-offset: 3px; }
 .cvpages { margin-top: 18px; display: flex; flex-direction: column; gap: 18px; }
@@ -208,6 +169,8 @@ body[data-ui="a6"] .social a { color: #A86F6A; }
 
       <h2>Working Papers</h2>
       <ol class="plain">
+        <li class="paper"><a class="t" href="uneven_upgrading.pdf" target="_blank" rel="noopener">The Uneven Upgrading of Domestic Employment When Firms Expand Abroad</a>
+          <details><summary>Summary</summary><p>Does expanding abroad change domestic employment? Using Korean establishment-level panel data, this paper finds that on average the move changes neither the number of employees nor their occupational composition. In production-intensive establishments, however, the share of managers and professionals rises by more than half of its pre-move level, as they hire more managers and professionals rather than fewer production workers. These establishments alone also increase their innovation activities.</p></details></li>
         <li class="paper"><a class="t" href="https://arxiv.org/pdf/2210.11003">Synthetic Blips: Generalizing Synthetic Controls for Dynamic Treatment Effects</a><br><span class="m">with Anish Agarwal, Sukjin Han, Dwaipayan Saha, and Vasilis Syrgkanis · <em>submitted</em></span>
           <details><summary>Summary</summary><p>Export credit agencies support firms through insurance and loans, often repeatedly and based on past performance. This paper asks whether they could achieve better export outcomes by allocating support differently. We develop “synthetic blips,” a machine-learning-based method that generalizes synthetic controls to estimate the effects of sequential adaptive treatments. Applying it to Korean firm-level data, we find that alternative allocations could have raised exports substantially at lower cost. We then propose an algorithm for targeting support to new firms.</p></details></li>
         <li class="paper"><a class="t" href="https://drive.google.com/file/d/1ZacUChZvUL1K-eaGOHWhYr462LXEeoK7/view?usp=drive_link">Trade Liberalization and Product Dynamics within Firm: Role of Competition and Market Expansion</a><br><span class="m">with Jung Hur</span>
@@ -242,7 +205,6 @@ body[data-ui="a6"] .social a { color: #A86F6A; }
         <li class="paper"><span class="t">Dynamics of Multinational Production</span><br><span class="m">with Jung Hur and Frederic Warzynski</span></li>
         <li class="paper"><span class="t">Do Environmental Provisions in Trade Agreements Matter? Evidence from Text Analysis</span></li>
         <li class="paper"><span class="t">Optimal Allocation of Export Credit Support</span><br><span class="m">with Sukjin Han, Jung Hur and Sungwon Lee</span></li>
-        <li class="paper"><span class="t">What Happens to Domestic Employment When Firms Go Abroad?</span></li>
       </ol>
     </div>
   </section>
@@ -264,6 +226,7 @@ body[data-ui="a6"] .social a { color: #A86F6A; }
       </table>
     </div>
   </section>
+
   <!-- CV -->
   <section id="cv" class="view">
     <div class="page cvpage">
@@ -275,7 +238,7 @@ body[data-ui="a6"] .social a { color: #A86F6A; }
   </section>
 </main>
 
-<footer>© 2026 Haeyeon Yoon · Last updated November 2026</footer>
+<footer>© 2026 Haeyeon Yoon · Last updated December 2026</footer>
 
 <script>
 function route() {
